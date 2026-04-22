@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  font-family: monospace;
+  overflow: hidden;
+  background: black;
+}
+
+/* INTRO */
+.home {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #0f0f0f, #000);
+}
+
+.card {
+  text-align: center;
+  color: #00ffcc;
+  padding: 40px;
+  border: 1px solid #00ffcc;
+  box-shadow: 0 0 30px #00ffcc;
+}
+
+h1 {
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #00ffcc;
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  cursor: pointer;
+  background: #00ffcc;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* MAIN SCREEN */
+.screen {
+  height: 100vh;
+  background: black;
+  position: relative;
+  overflow: hidden;
+}
+
+/* TERMINAL */
+#terminal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 80%;
+  max-width: 700px;
+
+  color: #00ffcc;
+  font-size: 22px;
+  text-align: center;
+
+  text-shadow: 0 0 12px #00ffcc;
+}
+
+/* GLITCH TEXT EFFECT */
+.line {
+  margin: 10px 0;
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.hidden {
+  display: none;
+}
+@keyframes flicker {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes glowPulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    text-shadow: 0 0 25px #00ffcc, 0 0 40px #00ffcc;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    opacity: 0.8;
+  }
+}
+
+.glow-text {
+  animation: glowPulse 1.8s infinite ease-in-out;
+}
